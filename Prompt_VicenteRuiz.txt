@@ -1,0 +1,29 @@
+Actúa como un desarrollador experto de videojuegos WebGL y Three.js. Crea un videojuego 3D completo, fluido y jugable inspirado en Slither.io, contenido íntegramente en un único archivo `index.html` (con HTML, CSS y JavaScript integrados, importando Three.js desde un CDN confiable como unpkg o jsdelivr, sin depender de assets o imágenes externas).
+
+### 1. Escenario y Mapa 3D
+- El mundo es el interior de un gran cubo tridimensional (por ejemplo, de 400x400x400 unidades).
+- Las 6 caras del cubo deben tener una textura procedimental de cuadrícula (grid) semitransparente con brillo neón para que el jugador perciba claramente la profundidad, la perspectiva y los límites del mapa.
+- Agrega partículas sutiles flotando en el espacio para transmitir sensación de velocidad y movimiento en 3D.
+- Si la cabeza del jugador toca cualquiera de las paredes del cubo, pierde la partida (Game Over).
+
+### 2. Jugabilidad, Crecimiento y Orbes Flotantes
+- Genera alrededor de 400 orbes (esferas luminosas con efecto emissive/glow) distribuidos aleatoriamente por todo el volumen interior del cubo 3D, con distintos colores y tamaños.
+- Al acercarse a un orbe, aplica un ligero efecto de atracción magnética hacia la boca de la serpiente.
+- Cada orbe comido incrementa la puntuación, añade nuevos segmentos al cuerpo de la serpiente y aumenta progresivamente su grosor (escala radial) y longitud.
+- Implementa una mecánica de **Turbo (Boost)** al mantener presionado el clic izquierdo o la barra espaciadora: la serpiente acelera, brilla más intensamente y va soltando pequeños orbes por su cola mientras reduce ligeramente su longitud.
+
+### 3. Controles y Cámara de Perseguidor (3D)
+- **Movimiento:** La serpiente avanza constantemente hacia adelante. El jugador controla la dirección de giro en 3D (guiñada/yaw y cabeceo/pitch) moviendo el ratón respecto al centro de la pantalla (o usando teclas WASD/Flechas como alternativa).
+- **Cámara de perseguidor:** Configura una cámara en tercera persona situada detrás y ligeramente por encima de la cabeza de la serpiente, con seguimiento suavizado (interpolación `lerp`) que acompaña la rotación sin marear y que se aleja dinámicamente (zoom out) a medida que la serpiente crece.
+
+### 4. Enemigos IA y Colisiones
+- Añade entre 8 y 12 serpientes controladas por IA que navegan de forma autónoma en las 3 dimensiones buscando orbes y esquivando los límites del cubo.
+- Si la cabeza de cualquier serpiente (jugador o IA) choca contra los segmentos del cuerpo de otra serpiente, la que chocó explota y se transforma en un rastro denso de orbes brillantes de gran tamaño que los demás pueden devorar.
+
+### 5. Interfaz (HUD), Audio y Acabado Visual
+- Estética espacial/neón vibrante sobre fondo oscuro con iluminación ambiental y luces puntuales en las cabezas de las serpientes.
+- **HUD minimalista:** Muestra puntuación actual, longitud, barra de energía/turbo, un indicador visual o alerta de proximidad cuando te acercas mucho a una pared del cubo, y un Top 5 de clasificación (Leaderboard) en tiempo real.
+- **Pantallas de flujo:** Pantalla de inicio con selector de color para la serpiente y botón "Jugar", y pantalla de Game Over con estadísticas de la partida y botón de reinicio instantáneo.
+- **Audio procedimental:** Usa la Web Audio API nativa para generar efectos de sonido sutiles al comer orbes, usar el turbo y chocar (sin archivos MP3 externos).
+
+Asegúrate de optimizar el rendimiento usando `InstancedMesh` o reutilización de geometrías para los orbes y segmentos, garantizando 60 FPS estables. Entrega el código completo listo para copiar, guardar como `index.html` y ejecutar en el navegador.
